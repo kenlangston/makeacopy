@@ -82,6 +82,15 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      - name: Build installable debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug -Pedition=light -PenableAbiSplits=false
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MakeACopy-Installable-APK
+          path: app/build/outputs/apk/debug/*.apk
+
       - name: Code Quality
         run: ./gradlew :app:compileDebugJavaWithJavac :app:testDebugUnitTest :app:lintDebug
 
